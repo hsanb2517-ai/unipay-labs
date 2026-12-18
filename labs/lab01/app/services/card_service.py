@@ -78,21 +78,10 @@ def view(entity):
 
 # invoke вызывает методы сервиса
 def invoke(service, method, *args, **kwargs):
-    if method == "register":
-        return service.register(args[0])
-    if method == "get":
-        return service.get(args[0])
-    if method == "activate":
-        return service.activate(args[0])
-    if method == "block":
-        return service.block(args[0])
-    if method == "unblock":
-        return service.unblock(args[0])
-    if method == "close":
-        return service.close(args[0])
-    if method == "check":
-        return service.check(args[0], args[1])
-    raise ValueError(method)
+    target = getattr(service, method, None)
+    if target is None:
+        raise ValueError(method)
+    return target(*args, **kwargs)
 
 
 from app.support.types import Repository
